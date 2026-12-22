@@ -2,6 +2,55 @@
 
 A C systems project that combines a multi-container supervisor, namespace-based process isolation, concurrent log collection, and a Linux kernel memory monitor.
 
+![A two-second CPU workload writes progress through Jackfruit’s pipe reader and 16-slot queue to logs/alpha.log.](docs/preview.svg)
+
+<details>
+<summary>Replay the logger test on Linux without root access</summary>
+
+This standalone test feeds the CPU workload into the reader and writer threads in [engine.c](boilerplate/engine.c). It exercises the log queue and file output. It does not start a container or load the kernel module.
+
+Run from the repository root with a C compiler and POSIX threads.
+
+```sh
+(
+  set -e
+  demo="$(mktemp -d)"
+  cp boilerplate/cpu_hog.c boilerplate/engine.c boilerplate/monitor_ioctl.h "$demo/"
+  cd "$demo"
+  cat > log_demo.c <<'EOF'
+#define main jackfruit_main
+#include "engine.c"
+#undef main
+
+int main(void) {
+    supervisor_ctx_t ctx = {0};
+    if (mkdir("logs", 0700) != 0 || bounded_buffer_init(&ctx.log_buffer)) return 1;
+    if (pthread_create(&ctx.logger_thread, NULL, logging_thread, &ctx)) return 1;
+    pipe_reader_args_t *r = calloc(1, sizeof *r);
+    if (!r) return 1;
+    r->read_fd = STDIN_FILENO;
+    r->buffer = &ctx.log_buffer;
+    strcpy(r->container_id, "alpha");
+    pthread_t reader;
+    if (pthread_create(&reader, NULL, pipe_reader_thread, r)) return 1;
+    pthread_join(reader, NULL);
+    bounded_buffer_begin_shutdown(&ctx.log_buffer);
+    pthread_join(ctx.logger_thread, NULL);
+    bounded_buffer_destroy(&ctx.log_buffer);
+    return 0;
+}
+EOF
+  cc -O2 cpu_hog.c -o cpu_hog
+  cc -O2 -pthread log_demo.c -o log_demo
+  ./cpu_hog 2 | ./log_demo
+  cat logs/alpha.log
+)
+```
+
+The last line should contain `cpu_hog done duration=2`. The accumulator depends on CPU speed and scheduling.
+
+</details>
+
 **Stack:** C · Linux namespaces · pthreads · UNIX domain sockets · kernel modules · Make
 
 [Source](boilerplate) · [Project guide](project-guide.md) · [Companion final submission](https://github.com/sidd2006/OS-Jackfruit-FINAL)

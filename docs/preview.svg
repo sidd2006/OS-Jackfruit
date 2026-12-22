@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460" role="img" aria-labelledby="title desc">
+<title id="title">From process output to a log file</title>
+<desc id="desc">A local test pipes a two-second CPU workload into the Jackfruit reader and logger. A ring buffer connects both threads.</desc>
+<rect x="0" y="0" width="1040" height="460" rx="18" fill="#f1f5fa" stroke="none"/>
+<rect x="0" y="0" width="9" height="460" rx="4" fill="#036e62" stroke="none"/>
+<text x="38" y="50" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#10253e" font-weight="700" text-anchor="start" xml:space="preserve">From process output to a log file</text>
+<text x="1002" y="47" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#036e62" font-weight="700" text-anchor="end" xml:space="preserve">JACKFRUIT   /   LOGGER TEST</text>
+<rect x="38" y="84" width="204" height="93" rx="10" fill="#ffffff" stroke="#bcd1dc"/>
+<path d="M64 114l9 9 -9 9m15 0h15" stroke="#036e62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="106" y="130" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="20" fill="#10253e" font-weight="700" text-anchor="start" xml:space="preserve">cpu_hog</text>
+<text x="142" y="161" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#40556b" font-weight="400" text-anchor="middle" xml:space="preserve">stdout</text>
+<path d="M253 131H288m-9 -7l9 7 -9 7" stroke="#036e62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="370" y="118" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#10253e" font-weight="700" text-anchor="middle" xml:space="preserve">Pipe reader</text>
+<text x="370" y="151" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#40556b" font-weight="400" text-anchor="middle" xml:space="preserve">Producer</text>
+<path d="M448 131H480m-9 -7l9 7 -9 7" stroke="#036e62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="496" y="107" width="7" height="25" rx="2" fill="#0a8976" stroke="none"/>
+<rect x="506" y="107" width="7" height="25" rx="2" fill="#0a8976" stroke="none"/>
+<rect x="516" y="107" width="7" height="25" rx="2" fill="#0a8976" stroke="none"/>
+<rect x="526" y="107" width="7" height="25" rx="2" fill="#0a8976" stroke="none"/>
+<rect x="536" y="107" width="7" height="25" rx="2" fill="#0a8976" stroke="none"/>
+<rect x="546" y="107" width="7" height="25" rx="2" fill="#0a8976" stroke="none"/>
+<rect x="556" y="107" width="7" height="25" rx="2" fill="#b2ccd1" stroke="none"/>
+<rect x="566" y="107" width="7" height="25" rx="2" fill="#b2ccd1" stroke="none"/>
+<rect x="576" y="107" width="7" height="25" rx="2" fill="#b2ccd1" stroke="none"/>
+<rect x="586" y="107" width="7" height="25" rx="2" fill="#b2ccd1" stroke="none"/>
+<rect x="596" y="107" width="7" height="25" rx="2" fill="#b2ccd1" stroke="none"/>
+<rect x="606" y="107" width="7" height="25" rx="2" fill="#b2ccd1" stroke="none"/>
+<rect x="616" y="107" width="7" height="25" rx="2" fill="#b2ccd1" stroke="none"/>
+<rect x="626" y="107" width="7" height="25" rx="2" fill="#b2ccd1" stroke="none"/>
+<rect x="636" y="107" width="7" height="25" rx="2" fill="#b2ccd1" stroke="none"/>
+<rect x="646" y="107" width="7" height="25" rx="2" fill="#b2ccd1" stroke="none"/>
+<text x="574" y="160" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#40556b" font-weight="500" text-anchor="middle" xml:space="preserve">16-slot queue</text>
+<path d="M669 131H700m-9 -7l9 7 -9 7" stroke="#036e62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="773" y="118" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#10253e" font-weight="700" text-anchor="middle" xml:space="preserve">Log writer</text>
+<text x="773" y="151" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#40556b" font-weight="400" text-anchor="middle" xml:space="preserve">Consumer</text>
+<path d="M847 131H877m-9 -7l9 7 -9 7" stroke="#036e62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M923 88h27l14 14v37h-41zM950 88v14h14M932 113h22M932 123h15" stroke="#036e62" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<text x="944" y="165" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="18" fill="#10253e" font-weight="700" text-anchor="middle" xml:space="preserve">alpha.log</text>
+<rect x="36" y="206" width="970" height="221" rx="12" fill="#11273c" stroke="none"/>
+<text x="61" y="244" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#4be4bf" font-weight="700" text-anchor="start" xml:space="preserve">$</text>
+<text x="85" y="244" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#eeffff" font-weight="400" text-anchor="start" xml:space="preserve">./cpu_hog 2 | ./log_demo</text>
+<text x="61" y="276" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#4be4bf" font-weight="700" text-anchor="start" xml:space="preserve">$</text>
+<text x="85" y="276" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#eeffff" font-weight="400" text-anchor="start" xml:space="preserve">cat logs/alpha.log</text>
+<text x="85" y="318" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#eeffff" font-weight="400" text-anchor="start" xml:space="preserve">cpu_hog alive elapsed=1 accumulator=636252327144049303</text>
+<text x="85" y="353" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#eeffff" font-weight="400" text-anchor="start" xml:space="preserve">cpu_hog alive elapsed=2 accumulator=9495465729792153802</text>
+<text x="85" y="388" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#4be4bf" font-weight="400" text-anchor="start" xml:space="preserve">cpu_hog done duration=2 accumulator=9495465729792153802</text>
+</svg>
